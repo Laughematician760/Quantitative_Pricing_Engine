@@ -51,7 +51,7 @@ def ranged_mean(num_array):
 
 
 ##########Exercise 4: Roll two dice 100,000 times as one array of shape (100000, 2). Find the fraction of rolls with sum 7, and the fraction whose larger die is a 6.##########
-rng = np.random.default_rng(1)
+
 die_roll_vals = rng.integers(1, 7, (100000, 2))
 
 def seven_fraction(num_array):
@@ -70,7 +70,7 @@ wealth_path = np.cumprod(factor_reps)
 
 ##########Exercise 6:"Simulate 100,000 walks of 50 steps, each step +1 or −1 with equal probability. Find the fraction ending at 6 or higher, and the fraction ending at least 6 away from 0."##########
 
-rng = np.random.default_rng(1)
+
 random_walk_trials = rng.choice([-1, 1], (100000, 50))
 
 end_result = np.cumsum(random_walk_trials, axis = 1)
@@ -80,7 +80,28 @@ fraction_bigger_than_six = len([x for x in end_result[:, 49] if x >= 6])/100000
 abs_bigger_than_six = len([x for x in np.abs(end_result[:, 49]) if x >= 6])/100000
 
 
-##########Exercise 7: ""
+##########Exercise 7: "In the walks from task 6, replace every negative final position by 0 and average the result. Compare with the average of the final positions."##########
+
+
+random_walk_trials = rng.choice([-1, 1], (100000, 50))
+
+end_result = np.cumsum(random_walk_trials, axis = 1) 
+
+averaging_values = end_result[:, 49]
+
+zeroed_averaging_values = np.maximum(end_result[:, 49], [0])
+
+average = sum(averaging_values)/100000
+
+zeroed_average = sum(zeroed_averaging_values)/100000
+
+
+
+
+
+
+
+
 
 
 

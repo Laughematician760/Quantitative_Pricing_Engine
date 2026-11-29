@@ -111,10 +111,6 @@ print("Task 7:", ninety_five_quantile, norm.ppf(.95, 6, 1))
 
 
 
-##########Exercise 8: "Write task 7 with a Python loop over the rows, then time both versions." ##########
-
-
-
 ##########Plotting##########
 plt.figure
 plt.hist(logistic_X, bins=100, density=True)        # logistic_X = Logistic draws
