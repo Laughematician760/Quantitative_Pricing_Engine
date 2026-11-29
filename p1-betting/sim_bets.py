@@ -41,6 +41,7 @@ def simulate_bets(p, b, f, n_bets, n_paths, RNG):
     path_matrix_ones = np.hstack((ones_column, path_matrix))
     return path_matrix_ones
 
+print(simulate_bets(1, 1, 1, 1, 1, rng)[:, -1])
 
 def four_stats(p, b, f_vec, n_bets, n_paths, RNG):
     mean_vec = []
@@ -62,67 +63,71 @@ def four_stats(p, b, f_vec, n_bets, n_paths, RNG):
 
     return mean_vec, median_vec, five_quantile, ninetyfive_quantile, average_log_vec, std_err_vec
 
-Y = four_stats(.55, 1, f_vec, 200, 10000, rng)
+if __name__ == "__main__":
+    
+    Y = four_stats(.55, 1, f_vec, 200, 10000, rng)
 
-X = four_stats(.55, 1, f_vec, 200, 10000, rng2)
+    X = four_stats(.55, 1, f_vec, 200, 10000, rng2)
 
-stat_mean_x = X[0]
-stat_median_x = X[1]
-stat_five_quantile_x = X[2]
-stat_ninetyfive_quantile_x = X[3]
-stat_log_average_x = X[4]
-stat_std_err_x = X[5]
+    stat_mean_x = X[0]
+    stat_median_x = X[1]
+    stat_five_quantile_x = X[2]
+    stat_ninetyfive_quantile_x = X[3]
+    stat_log_average_x = X[4]
+    stat_std_err_x = X[5]
 
 
-stat_mean_y = Y[0]
-stat_median_y = Y[1]
-stat_five_quantile_y = Y[2]
-stat_ninetyfive_quantile_y = Y[3]
-stat_log_average_y = Y[4]
-stat_std_err_y = Y[5]
+    stat_mean_y = Y[0]
+    stat_median_y = Y[1]
+    stat_five_quantile_y = Y[2]
+    stat_ninetyfive_quantile_y = Y[3]
+    stat_log_average_y = Y[4]
+    stat_std_err_y = Y[5]
 
-g_func_vec = .55*np.log(1+ f_vec) + .45*np.log(1-f_vec)
+    g_func_vec = .55*np.log(1+ f_vec) + .45*np.log(1-f_vec)
 
-plt.plot(f_vec, stat_mean_y, label ="stake percentages vs mean seed 1", linestyle = "--")
-plt.plot(f_vec, stat_median_y, label = "stake percentages vs median seed 1", linestyle = "--")
-plt.plot(f_vec, stat_ninetyfive_quantile_y, label = "stake percentages vs .95 quantile seed 1", linestyle = "--")
-plt.plot(f_vec, stat_five_quantile_y, label = "stake percentages vs .05 quantile seed 1", linestyle = "--")
-plt.yscale("log")
-plt.xlabel("stake percentages")
-plt.ylabel("final wealth W_200 (log scale)")
-plt.legend()
+    plt.plot(f_vec, stat_mean_y, label ="stake percentages vs mean seed 1", linestyle = "--")
+    plt.plot(f_vec, stat_median_y, label = "stake percentages vs median seed 1", linestyle = "--")
+    plt.plot(f_vec, stat_ninetyfive_quantile_y, label = "stake percentages vs .95 quantile seed 1", linestyle = "--")
+    plt.plot(f_vec, stat_five_quantile_y, label = "stake percentages vs .05 quantile seed 1", linestyle = "--")
+    plt.yscale("log")
+    plt.xlabel("stake percentages")
+    plt.ylabel("final wealth W_200 (log scale)")
+    plt.legend()
 
-plt.plot(f_vec, stat_mean_x, label ="stake percentages vs mean seed 2")
-plt.plot(f_vec, stat_median_x, label = "stake percentages vs median seed 2")
-plt.plot(f_vec, stat_ninetyfive_quantile_x, label = "stake percentages vs .95 quantile seed 2")
-plt.plot(f_vec, stat_five_quantile_x, label = "stake percentages vs .05 quantile seed 2")
-plt.yscale("log")
-plt.ylabel("final wealth W_200 (log scale)")
-plt.legend()
+    plt.plot(f_vec, stat_mean_x, label ="stake percentages vs mean seed 2")
+    plt.plot(f_vec, stat_median_x, label = "stake percentages vs median seed 2")
+    plt.plot(f_vec, stat_ninetyfive_quantile_x, label = "stake percentages vs .95 quantile seed 2")
+    plt.plot(f_vec, stat_five_quantile_x, label = "stake percentages vs .05 quantile seed 2")
+    plt.yscale("log")
+    plt.ylabel("final wealth W_200 (log scale)")
+    plt.legend()
 
-plt.figure()
-plt.plot(f_vec, g_func_vec, label = "stake percentages vs g(f)")
-plt.errorbar(f_vec, stat_log_average_x, xerr = 0, yerr = 1.96*np.array(stat_std_err_x), label = "stake percentages vs average log(end wealth)")
-plt.xlabel("stake percentage seed 2")
-plt.ylabel("average of log(end wealth)")
-plt.xlim(0, .3)
-plt.ylim(-.017, .010)
-plt.legend()
-plt.show()
+    plt.figure()
+    plt.plot(f_vec, g_func_vec, label = "stake percentages vs g(f)")
+    plt.errorbar(f_vec, stat_log_average_x, xerr = 0, yerr = 1.96*np.array(stat_std_err_x), label = "stake percentages vs average log(end wealth)")
+    plt.xlabel("stake percentage seed 2")
+    plt.ylabel("average of log(end wealth)")
+    plt.xlim(0, .3)
+    plt.ylim(-.017, .010)
+    plt.legend()
+    plt.show()
 
-#f=1 is dropped in the plot because the mean of log(W) = -inf, and the standard error becomes nan. 
-#Any loss staking your entire wealth results in losing your entire wealth and so therefore W=0, and log(0) is undefined.  
 
-#Q1: At f = 1, what fraction of the 10,000 paths end at zero (np.mean(last_column == 0)), and what did each plot do there?
-#A1: At f =1 the fraction of 10k paths that end at zero is 1, meaning that all of them do. At f=1, no values for the graphs are given. The values plummet to zero for each graph around .95.  
 
-#Q2: As f rises, which of the mean and the median describes what will happen to you, and why do they differ?
-#A2: As f rises, the median describes what will happen to you better than the mean because the median does not take into account how large certain values can be
-#only where half of the data set lies below. As the stake increases, we get more values getting smaller and smaller and so the median decreases and reflects
-# the fact that more paths are achieving less wealth. Unlike the mean which becomes skewed by larger values regardless of whether there are more paths with significantly smaller
-#end wealth values. 
+    #f=1 is dropped in the plot because the mean of log(W) = -inf, and the standard error becomes nan. 
+    #Any loss staking your entire wealth results in losing your entire wealth and so therefore W=0, and log(0) is undefined.  
 
-#Q3: After the second-seed run, which curve in plot 1 moved the most, and what does that say about 10,000 paths?
-#A3: After the second-seed run, the curve which differed the most from the original seed was the mean curve.
-# This says that the mean of the 10k paths has a higher degree of variability and so 10k paths is not sufficient for a reliable estimate of the behavior. 
-# The median has almost perfect overlap and so therefore the median is a much more reliable statistic for 10k simulations.    
+    #Q1: At f = 1, what fraction of the 10,000 paths end at zero (np.mean(last_column == 0)), and what did each plot do there?
+    #A1: At f =1 the fraction of 10k paths that end at zero is 1, meaning that all of them do. At f=1, no values for the graphs are given. The values plummet to zero for each graph around .95.  
+
+    #Q2: As f rises, which of the mean and the median describes what will happen to you, and why do they differ?
+    #A2: As f rises, the median describes what will happen to you better than the mean because the median does not take into account how large certain values can be
+    #only where half of the data set lies below. As the stake increases, we get more values getting smaller and smaller and so the median decreases and reflects
+    # the fact that more paths are achieving less wealth. Unlike the mean which becomes skewed by larger values regardless of whether there are more paths with significantly smaller
+    #end wealth values. 
+
+    #Q3: After the second-seed run, which curve in plot 1 moved the most, and what does that say about 10,000 paths?
+    #A3: After the second-seed run, the curve which differed the most from the original seed was the mean curve.
+    # This says that the mean of the 10k paths has a higher degree of variability and so 10k paths is not sufficient for a reliable estimate of the behavior. 
+    # The median has almost perfect overlap and so therefore the median is a much more reliable statistic for 10k simulations.    
